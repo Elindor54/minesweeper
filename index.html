@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сапер</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid py-3">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <div class="game-container">
+                    <h1 class="text-center mb-3">🎮 Сапер</h1>
+
+                    <div class="game-info mb-3">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="info-label">Мины</div>
+                                <div class="info-value" id="mine-count">15</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="info-label">Время</div>
+                                <div class="info-value" id="timer">0</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="info-label">Флаги</div>
+                                <div class="info-value" id="flag-count">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls mb-3">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button id="new-game" class="btn btn-primary w-100">Новая игра</button>
+                            </div>
+                            <div class="col-6">
+                                <select id="difficulty" class="form-select">
+                                    <option value="easy">Легкий (8x8)</option>
+                                    <option value="medium" selected>Средний (10x10)</option>
+                                    <option value="hard">Сложный (12x12)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="board-container mb-3">
+                        <div class="game-board" id="board"></div>
+                    </div>
+
+                    <div class="message" id="message"></div>
+                </div>
+            </div>
+
+            <!-- Боковая панель с правилами - скрывается на мобильных -->
+            <div class="col-12 col-lg-4 d-none d-lg-block">
+                <div class="rules-container">
+                    <h3 class="text-center mb-3">📋 Правила игры</h3>
+                    <div class="rules-list">
+                        <div class="rule-item mb-3">
+                            <strong>🎯 Цель игры</strong>
+                            <p class="mb-0 text-muted">Откройте все ячейки без мин, чтобы выиграть</p>
+                        </div>
+                        <div class="rule-item mb-3">
+                            <strong>🖱️ Управление</strong>
+                            <p class="mb-0 text-muted">• Левый клик - открыть ячейку</p>
+                            <p class="mb-0 text-muted">• Правый клик - поставить/убрать флаг</p>
+                        </div>
+                        <div class="rule-item mb-3">
+                            <strong>🔢 Цифры на поле</strong>
+                            <p class="mb-0 text-muted">Показывают количество мин в соседних ячейках</p>
+                        </div>
+                        <div class="rule-item mb-3">
+                            <strong>🚩 Флаги</strong>
+                            <p class="mb-0 text-muted">Используйте флаги, чтобы отметить предполагаемые мины</p>
+                        </div>
+                        <div class="rule-item">
+                            <strong>💡 Стратегия</strong>
+                            <p class="mb-0 text-muted">Используйте цифры для вычисления расположения мин</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мобильная версия правил - показывается только на маленьких экранах -->
+    <div class="d-lg-none container-fluid mt-3">
+        <div class="mobile-rules">
+            <button class="btn btn-outline-secondary w-100" type="button" data-bs-toggle="collapse" data-bs-target="#mobileRules">
+                📋 Показать правила игры
+            </button>
+            <div class="collapse mt-2" id="mobileRules">
+                <div class="card card-body">
+                    <h5 class="mb-2">🎯 Цель игры</h5>
+                    <p class="mb-2 small">Откройте все ячейки без мин, чтобы выиграть</p>
+
+                    <h5 class="mb-2">🖱️ Управление</h5>
+                    <p class="mb-1 small">• Левый клик - открыть ячейку</p>
+                    <p class="mb-2 small">• Правый клик - поставить/убрать флаг</p>
+
+                    <h5 class="mb-2">🔢 Цифры на поле</h5>
+                    <p class="mb-2 small">Показывают количество мин в соседних ячейках</p>
+
+                    <h5 class="mb-2">🚩 Флаги</h5>
+                    <p class="mb-2 small">Используйте флаги, чтобы отметить предполагаемые мины</p>
+
+                    <h5 class="mb-2">💡 Стратегия</h5>
+                    <p class="mb-0 small">Используйте цифры для вычисления расположения мин</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

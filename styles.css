@@ -1,0 +1,249 @@
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    margin: 0 auto;
+}
+
+.game-info {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.board-container {
+    border: 3px solid #b0b0b0;
+    border-radius: 8px;
+    background: #ddd;
+    padding: 10px;
+    overflow: auto;
+}
+
+.game-board {
+    display: grid;
+    gap: 2px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.cell {
+    width: 35px;
+    height: 35px;
+    background: #c0c0c0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: 3px outset #c0c0c0;
+    user-select: none;
+}
+
+.cell:hover {
+    background: #d0d0d0;
+}
+
+.cell.revealed {
+    border: 1px solid #a0a0a0;
+    background: #e0e0e0;
+}
+
+.cell.flagged::before {
+    content: '🚩';
+}
+
+.cell.mine {
+    background: #ff4d4d;
+}
+
+.cell.mine::before {
+    content: '💣';
+}
+
+.cell.mine.exploded {
+    background: #ff0000;
+}
+
+.cell.mine.exploded::before {
+    content: '💥';
+}
+
+.cell-1 { color: blue; }
+.cell-2 { color: green; }
+.cell-3 { color: red; }
+.cell-4 { color: darkblue; }
+.cell-5 { color: brown; }
+.cell-6 { color: teal; }
+.cell-7 { color: black; }
+.cell-8 { color: gray; }
+
+.message {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px;
+    border-radius: 10px;
+    display: none;
+}
+
+.win {
+    background: #d4edda;
+    color: #155724;
+    border: 3px solid #28a745;
+    display: block;
+}
+
+.lose {
+    background: #f8d7da;
+    color: #721c24;
+    border: 3px solid #dc3545;
+    display: block;
+}
+
+/* Стили для правил игры */
+.rules-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    height: fit-content;
+}
+
+.rules-list {
+    margin-top: 15px;
+}
+
+.rule-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.rule-item strong {
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Мобильная версия правил */
+.mobile-rules {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 0 10px;
+}
+
+.mobile-rules .card {
+    border: none;
+    background: #f8f9fa;
+}
+
+.mobile-rules h5 {
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Адаптивность для игрового поля */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    .cell {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+
+    /* Скрываем боковую панель на планшетах */
+    .rules-container {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .cell {
+        width: 25px;
+        height: 25px;
+        font-size: 0.9rem;
+    }
+
+    .game-container {
+        padding: 10px;
+        margin: 5px;
+    }
+
+    .board-container {
+        padding: 5px;
+    }
+
+    /* Улучшаем отображение на очень маленьких экранах */
+    .mobile-rules {
+        margin: 5px;
+        padding: 10px;
+    }
+
+    .mobile-rules .btn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}
+
+/* Адаптация для разных уровней сложности */
+.difficulty-easy .game-board {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.difficulty-medium .game-board {
+    grid-template-columns: repeat(10, 1fr);
+}
+
+.difficulty-hard .game-board {
+    grid-template-columns: repeat(12, 1fr);
+}
+
+/* Дополнительные медиа-запросы для лучшего отображения */
+@media (max-width: 992px) {
+    .rules-container {
+        margin-top: 20px;
+    }
+}
+
+/* Специальные стили для очень маленьких экранов */
+@media (max-width: 400px) {
+    .cell {
+        width: 22px;
+        height: 22px;
+        font-size: 0.8rem;
+    }
+
+    .info-value {
+        font-size: 1.2rem;
+    }
+
+    .message {
+        font-size: 1.2rem;
+        padding: 10px;
+    }
+}
